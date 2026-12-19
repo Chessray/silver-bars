@@ -3,11 +3,15 @@
   "extends": ["config:recommended"],
   "packageRules": [
     {
-      "description": "Automerge Gradle wrapper patch updates once CI is green",
-      "matchManagers": ["gradle-wrapper"],
-      "matchUpdateTypes": ["patch"],
+      "matchUpdateTypes": [
+        "minor", "patch", "pin", "pinDigest", "digest",
+        "bump", "lockfileUpdate", "lockFileMaintenance"
+      ],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major",
       "automerge": true,
       "automergeType": "pr",
+      "automergeStrategy": "squash",
       "platformAutomerge": false,
       "ignoreTests": false
     }
